@@ -18,7 +18,7 @@ let currentFood = -1;
 let isFinished = false;
 
 const GOOGLE_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbxNALQR61VDQ4WVTeg93wkPvRsGbRmMXicPhkMw47lNLtweEAETBw6q_TmbbXBCnqiFSQ/exec";
+  "https://script.google.com/macros/library/d/1_-9_rDn5--zVNA9_ymvv0H8clciMqEsJJGwncjtWEglb1xtNXOMGZOUZ/2";
 
 function sendResult(answer, type) {
   const data = {
