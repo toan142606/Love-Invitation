@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Một lời mời nhỏ 🩵</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky-decoration cloud cloud-one">☁️</div>
+  <div class="sky-decoration cloud cloud-two">☁️</div>
+  <div class="corner-flower flower-one">🌸</div>
+  <div class="corner-flower flower-two">🌸</div>
+
+  <div id="floatingDecor"></div>
+
+  <main class="container" id="mainContainer">
+    <div class="top-label">a little invitation ♡</div>
+
+    <div class="mascot" id="mascot">🐰</div>
+
+    <div class="sticker-row">
+      <span>🎀</span>
+      <span>☁️</span>
+      <span>🩵</span>
+    </div>
+
+    <p class="small-title">SPECIAL INVITATION</p>
+    <h1 id="heading">Có một lời mời nhỏ...</h1>
+    <h2 id="question">Tối nay muốn mời người đẹp đi ăn nhẹ </h2>
+    <p id="description">Nghe thích đó 🥰</p>
+
+    <div id="answers" class="answers">
+      <button class="choice-btn primary" onclick="nextQuestion()">
+        Đồng ý 💗
+      </button>
+      <button class="choice-btn secondary" onclick="nextQuestion()">
+        Rất đồng ý 🥰
+      </button>
+    </div>
+
+    <div id="progress" class="progress"></div>
+    <p class="footer-note">made with a little bit of love ♡</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
