@@ -17,6 +17,26 @@ const foods = [
 let currentFood = -1;
 let isFinished = false;
 
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbxNALQR61VDQ4WVTeg93wkPvRsGbRmMXicPhkMw47lNLtweEAETBw6q_TmbbXBCnqiFSQ/exec";
+
+function sendResult(answer, type) {
+  const data = {
+    answer: answer,
+    type: type
+  };
+
+  return fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(data)
+  });
+}
+
+
 const mainContainer = document.getElementById("mainContainer");
 const floatingDecor = document.getElementById("floatingDecor");
 
@@ -78,8 +98,12 @@ function showFood() {
   animateQuestion();
 }
 
+
 function showFoodThanks() {
+  if (isFinished) return;
   isFinished = true;
+
+  sendResult(foods[currentFood], "Chọn món");
 
   mainContainer.innerHTML = `
     <div class="top-label">YAY! IT'S A DATE ♡</div>
@@ -88,13 +112,14 @@ function showFoodThanks() {
     <p class="small-title">MISSION COMPLETED</p>
     <h1 class="thanks-message">Cảm ơn người đẹp đã đồng ý!</h1>
     <div class="selected-food">${foods[currentFood]}</div>
-    <h2>Tối ni ta đi ăn món ni he! 🥰</h2>
-    <p id="description">Hẹn người đẹp tối ni hấy 🩵</p>
+    <h2>Tối nay chúng ta đi ăn món này nhé! 🥰</h2>
+    <p id="description">Hẹn gặp người đẹp vào tối nay nha 🩵</p>
     <div class="progress">A little plan, a lovely evening ♡</div>
   `;
 
   heartBurst();
 }
+
 
 function showFinalQuestion() {
   document.getElementById("mascot").textContent = "🐰";
@@ -105,10 +130,10 @@ function showFinalQuestion() {
     "Ăn chi để người đẹp chọn nhá! ";
 
   document.getElementById("answers").innerHTML = `
-    <button class="choice-btn primary" onclick="showFinalThanks()">
+    <button class="choice-btn primary" onclick="showFinalThanks('Đồng ý đi 🥺')">
       Đồng ý đi 🥺
     </button>
-    <button class="choice-btn secondary" onclick="showFinalThanks()">
+    <button class="choice-btn secondary" onclick="showFinalThanks('Đồng ý và ngon luôn 💗')">
       Đồng ý và ngon luôn 💗
     </button>
   `;
@@ -119,8 +144,11 @@ function showFinalQuestion() {
   animateQuestion();
 }
 
-function showFinalThanks() {
+function showFinalThanks(buttonText) {
+  if (isFinished) return;
   isFinished = true;
+
+  sendResult(buttonText, "Đồng ý sau khi từ chối 12 món");
 
   mainContainer.innerHTML = `
     <div class="top-label">A SWEET LITTLE PLAN ♡</div>
